@@ -1,4 +1,4 @@
-This page explains how **SPC-Autofish** detects fishing minigame letters
+This page explains how **SPC-Autofish** detects fishing minigame letters   
 and decides when and how to perform mouse clicks.
 
 The focus here is on **logic and design decisions**, not on code-level details.
@@ -7,7 +7,7 @@ The focus here is on **logic and design decisions**, not on code-level details.
 
 ## Detection Strategy
 
-SPC-Autofish uses a **template matching approach** to detect the fishing
+SPC-Autofish uses a **template matching approach** to detect the fishing   
 minigame letters **L** and **R** on screen.
 
 This strategy was chosen because:
@@ -17,7 +17,7 @@ This strategy was chosen because:
 - False positives are more harmful than missed detections
 - Deterministic behavior is preferred over probabilistic models
 
-Rather than attempting to “understand” the game state,
+Rather than attempting to “understand” the game state,   
 the bot only reacts to what is visually present on screen.
 
 ---
@@ -30,8 +30,8 @@ Before matching templates, the captured image is preprocessed to improve reliabi
 - Minor noise reduction is applied to stabilize detection
 - Matching scores are normalized and clamped to a safe range
 
-Detection uses **separate templates and thresholds** for L and R letters.
-This allows fine-tuning each letter independently and avoids bias
+Detection uses **separate templates and thresholds** for L and R letters.   
+This allows fine-tuning each letter independently and avoids bias   
 when one letter is visually harder to detect than the other.
 
 ---
@@ -63,7 +63,7 @@ This decision was made to:
 - Avoid ambiguous click order when multiple letters appear
 - Keep behavior consistent across different minigame layouts
 
-The bot does not attempt to optimize for speed by skipping order;
+The bot does not attempt to optimize for speed by skipping order;   
 correctness is always prioritized over reaction time.
 
 ---
@@ -78,8 +78,8 @@ The cooldown system exists to:
 - Avoid overlapping inputs
 - Keep timing consistent and human-like
 
-Actual click timing is designed to be stable rather than random.
-Small processing overhead is accounted for to achieve a predictable
+Actual click timing is designed to be stable rather than random.   
+Small processing overhead is accounted for to achieve a predictable   
 real-world delay between clicks.
 
 ---
@@ -92,7 +92,7 @@ SPC-Autofish maintains explicit internal state to track:
 - Which letter positions have already been clicked
 - When a minigame has ended
 
-When no letters are detected after an active phase,
+When no letters are detected after an active phase,   
 the bot safely resets its state before waiting for the next minigame.
 
 This prevents residual clicks and unintended carry-over between sessions.
@@ -119,5 +119,5 @@ The detection and clicking logic prioritizes:
 - Deterministic behavior over adaptive guessing
 - Stability over maximum throughput
 
-This makes SPC-Autofish reliable across different environments,
+This makes SPC-Autofish reliable across different environments,   
 screen resolutions, and extended runtimes.
