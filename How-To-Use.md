@@ -1,31 +1,35 @@
-# 🎣 AutoFish v1.1.0 - Panduan Penggunaan
+# 🎣 AutoFish v1.1.0 - User Guide
+
+🇮🇩 [Indonesia Version](How-To-Use-ID)
+
+---
 
 ## 🎮 Recommended Mod (Optional but Strongly Recommended)
 
 ### 📦 Recast Mod
 **Link:** [Recast Mod - Modrinth](https://modrinth.com/mod/recast)
 
-Mod ini **SANGAT direkomendasikan** untuk efektivitas maksimal:
+This mod is **HIGHLY RECOMMENDED** for maximum effectiveness:
 
-✅ Mencegah fishing rod ke-reel sendiri karena server lag/TPS lag  
-✅ Auto re-cast instant jika rod ke-reel gara-gara lag  
-✅ Support Fabric/Forge
+✅ Prevents fishing rod from auto-reeling due to server lag/TPS lag  
+✅ Instant auto re-cast if rod reels in because of lag  
+✅ Supports Fabric/Forge
 
-> ⚠️ **TANPA MOD INI:** Rod sering ke-reel sendiri saat lag → efektivitas autofishing berkurang!  
-> ✅ **DENGAN MOD INI:** Rod langsung re-cast otomatis → bot jalan terus!
+> ⚠️ **WITHOUT THIS MOD:** Rod often reels in during lag → autofishing effectiveness decreases!  
+> ✅ **WITH THIS MOD:** Rod instantly re-casts automatically → bot keeps running!
 
-**Bot + Recast mod = Efektivitas 100% untuk AFK fishing 🎣**
+**Bot + Recast mod = 100% effectiveness for AFK fishing 🎣**
 
 ---
 
-## 📋 Cara Pakai
+## 📋 How to Use
 
-1. Jalankan Minecraft
-2. Masuk ke server/world
-3. Siapkan fishing rod
+1. Launch Minecraft
+2. Join server/world
+3. Prepare fishing rod
 4. Double-click: `AutoFish-v1.1.0.exe`
-5. Tekan **SPACE** untuk pause/resume
-6. Tekan **Q** untuk stop
+5. Press **SPACE** to pause/resume
+6. Press **Q** to stop
 
 ---
 
@@ -33,13 +37,13 @@ Mod ini **SANGAT direkomendasikan** untuk efektivitas maksimal:
 
 ### Detection Settings
 ```python
-THRESHOLD_L = 0.70          # Sensitivitas detect L
-THRESHOLD_R = 0.72          # Sensitivitas detect R
-CLICK_COOLDOWN = 0.23       # Delay antar klik (JANGAN UBAH!)
-AUTO_RECAST = True          # Auto klik kanan tiap 60 detik
-RECAST_TIMEOUT = 40         # Timeout re-cast dalam detik
-SHOW_DEBUG = True           # Tampilkan window visual
-VERBOSE = True              # Tampilkan log detail
+THRESHOLD_L = 0.70          # L detection sensitivity
+THRESHOLD_R = 0.72          # R detection sensitivity
+CLICK_COOLDOWN = 0.23       # Delay between clicks (DON'T CHANGE!)
+AUTO_RECAST = True          # Auto right-click every 60 seconds
+RECAST_TIMEOUT = 40         # Re-cast timeout in seconds
+SHOW_DEBUG = True           # Show visual window
+VERBOSE = True              # Show detailed logs
 ```
 
 ---
@@ -48,85 +52,85 @@ VERBOSE = True              # Tampilkan log detail
 
 ### Configuration
 ```python
-AUTO_STORE = True           # Auto simpan inventory ke /pv
-STORE_INTERVAL = 100        # Simpan setiap 100 minigame
-PV_NUMBER = 1               # Nomor PlayerVault
-INVENTORY_START_SLOT =      # (X, Y) slot pertama inventory
-SLOT_SPACING = 36           # Jarak antar slot
-TOTAL_SLOTS = 9             # Total slot yang akan di-shift+click
+AUTO_STORE = True           # Auto save inventory to /pv
+STORE_INTERVAL = 100        # Save every 100 minigames
+PV_NUMBER = 1               # PlayerVault number
+INVENTORY_START_SLOT =      # (X, Y) first inventory slot
+SLOT_SPACING = 36           # Spacing between slots
+TOTAL_SLOTS = 9             # Total slots to shift+click
 ```
 
-### 💡 Cara Kerja AUTO_STORE
+### 💡 How AUTO_STORE Works
 
-1. Setiap 100 minigame selesai, bot pause sebentar
-2. Ketik `/pv {PV_NUMBER}` untuk buka PlayerVault
-3. Shift+Click otomatis pada 9 slot inventory
-4. Tutup GUI dan lanjut fishing
+1. Every 100 completed minigames, bot pauses briefly
+2. Types `/pv {PV_NUMBER}` to open PlayerVault
+3. Automatically shift+clicks 9 inventory slots
+4. Closes GUI and continues fishing
 
-### 💡 Setup Koordinat Slot Inventory (Recommended)
+### 💡 Setup Inventory Slot Coordinates (Recommended)
 
-1. Jalankan **Mouse-Position.exe**
-2. Hover ke slot pertama inventory
-3. Press **SPACE** untuk capture
-4. Copy koordinat ke `INVENTORY_START_SLOT`
+1. Run **Mouse-Position.exe**
+2. Hover over first inventory slot
+3. Press **SPACE** to capture
+4. Copy coordinates to `INVENTORY_START_SLOT`
 
 ---
 
 ## 🖥️ Setup Monitor Area
 
-### Menggunakan Preset
-Silahkan gunakan **PRESET** yang sudah tersedia di `config.py` sesuai resolusi monitor Anda (1920x1080, 1366x768, dll).
+### Using Presets
+Please use the **PRESETS** available in `config.py` according to your monitor resolution (1920x1080, 1366x768, etc.).
 
-### Kalibrasi Manual
-Jika preset tidak sesuai:
+### Manual Calibration
+If presets don't match:
 
-1. Screenshot saat minigame muncul
-2. Buka di Paint
-3. Hover mouse ke pojok kiri atas minigame → lihat koordinat (X,Y)
-4. Ukur width dan height
-5. Update `MONITOR` di `config.py`
+1. Screenshot when minigame appears
+2. Open in Paint
+3. Hover mouse over top-left corner of minigame → note coordinates (X,Y)
+4. Measure width and height
+5. Update `MONITOR` in `config.py`
 
 ---
 
 ## ⚠️ Troubleshooting
 
-### L atau R tidak terdeteksi
-**Fix:** Turunkan threshold (coba `0.65`)
+### L or R not detected
+**Fix:** Lower threshold (try `0.65`)
 
-### Terlalu banyak false detection
-**Fix:** Naikkan threshold (coba `0.75`)
+### Too many false detections
+**Fix:** Increase threshold (try `0.75`)
 
-### Click terlalu cepat/lambat
-**Fix:** **JANGAN ubah `CLICK_COOLDOWN`!** Ini sudah optimal di `0.23s`
+### Clicks too fast/slow
+**Fix:** **DON'T change `CLICK_COOLDOWN`!** It's already optimal at `0.23s`
 
-### Minigame tidak terdeteksi sama sekali
+### Minigame not detected at all
 **Fix:**
-- Cek `MONITOR` area, pastikan cover minigame
-- Jalankan bot dengan `SHOW_DEBUG = True`
-- Lihat green/red boxes muncul di huruf
+- Check `MONITOR` area, ensure it covers the minigame
+- Run bot with `SHOW_DEBUG = True`
+- Watch for green/red boxes appearing on letters
 
-### Auto re-cast mengganggu
-**Fix:** Set `AUTO_RECAST = False` di `config.py`
+### Auto re-cast is annoying
+**Fix:** Set `AUTO_RECAST = False` in `config.py`
 
-### Auto-store tidak jalan
+### Auto-store not working
 **Fix:**
-1. Cek `AUTO_STORE = True` di `config.py`
-2. Pastikan sudah main minimal `STORE_INTERVAL` minigame
-3. Cek koordinat `INVENTORY_START_SLOT` sudah benar
+1. Check `AUTO_STORE = True` in `config.py`
+2. Ensure you've completed at least `STORE_INTERVAL` minigames
+3. Verify `INVENTORY_START_SLOT` coordinates are correct
 
-### Auto-store klik di tempat yang salah
-**Fix:** Kalibrasi ulang `INVENTORY_START_SLOT` dengan:
-1. Buka inventory → hover ke slot pertama
-2. Catat koordinat mouse
-3. Atau gunakan **`Mouse-Position.exe`** untuk mendapatkan koordinat real-time
+### Auto-store clicks wrong location
+**Fix:** Recalibrate `INVENTORY_START_SLOT` by:
+1. Open inventory → hover over first slot
+2. Note mouse coordinates
+3. Or use **`Mouse-Position.exe`** to get real-time coordinates
 
 ---
 
-## 📊 Membaca Output
+## 📊 Reading Output
 
 ```
 👈 # 10 L (100,50) score=0.85 | L=5 R=5 | delay=0.23s
-│   │  │  └ Posisi     └ Score  └ Total  └ Delay
+│   │  │  └ Position   └ Score  └ Total  └ Delay
 │   │  └ Letter type
 │   └ Click number
 └ Left/Right click icon
@@ -134,46 +138,46 @@ Jika preset tidak sesuai:
 
 ### Status Messages
 
-**✅ Minigame selesai - Pause 2 detik untuk prevent double click**
-- Normal - bot tunggu sebelum minigame baru
+**✅ Minigame completed - Pause 2 seconds to prevent double click**
+- Normal - bot waits before next minigame
 
-**⏰ Tidak ada minigame selama 40s - Auto re-cast!**
-- Normal - bot auto klik kanan re-cast
+**⏰ No minigame for 40s - Auto re-cast!**
+- Normal - bot auto right-clicks to re-cast
 
-**📦 Auto-store inventory ke /pv 1...**
+**📦 Auto-storing inventory to /pv 1...**
 ```
 Slot 1/9 (814, 624)
 Slot 2/9 (850, 624)
 ...
-✅ Inventory tersimpan! Kembali mancing...
+✅ Inventory stored! Resuming fishing...
 ```
-- AUTO_STORE - bot simpan hasil fishing ke PlayerVault
+- AUTO_STORE - bot saves fishing results to PlayerVault
 
 ---
 
 ## 📁 Files
 
-| File | Deskripsi |
-|------|-----------|
-| `AutoFish-v1.1.0.exe` | Program utama |
-| `Mouse-Position.exe` | Tool untuk mendapatkan koordinat mouse real-time |
-| `config.py` | Settings (EDIT INI!) |
+| File | Description |
+|------|-------------|
+| `AutoFish-v1.1.0.exe` | Main program |
+| `Mouse-Position.exe` | Tool to get real-time mouse coordinates |
+| `config.py` | Settings (EDIT THIS!) |
 
 ---
 
 ## 💡 Tips
 
-✅ Jangan minimize Minecraft saat bot jalan  
-✅ Pastikan area minigame tidak tertutup window lain  
-✅ Gunakan fullscreen atau windowed mode (bukan borderless)  
-✅ Brightness game minimal 50% untuk detection optimal  
-✅ Disable shader/texture pack yang bikin huruf blur  
-✅ Install Recast mod untuk best AFK fishing experience!  
-✅ Gunakan **`Mouse-Position.exe`** untuk setup koordinat dengan mudah
+✅ Don't minimize Minecraft while bot is running  
+✅ Ensure minigame area is not covered by other windows  
+✅ Use fullscreen or windowed mode (not borderless)  
+✅ Game brightness at least 50% for optimal detection  
+✅ Disable shaders/texture packs that make letters blurry  
+✅ Install Recast mod for best AFK fishing experience!  
+✅ Use **`Mouse-Position.exe`** for easy coordinate setup
 
 ---
 
-## ⚡ Kontrol
+## ⚡ Controls
 
 | Key | Function |
 |-----|----------|
@@ -185,12 +189,12 @@ Slot 2/9 (850, 624)
 
 ## 📈 Session Summary
 
-Setelah stop, bot akan menampilkan:
+After stopping, bot will display:
 - Total duration
-- Clicks (L dan R)
+- Clicks (L and R)
 - Detection count
 - Minigames completed
-- Auto-stores (jika `AUTO_STORE` aktif)
+- Auto-stores (if `AUTO_STORE` active)
 - Success rate
 - FPS average
 
@@ -200,7 +204,7 @@ Setelah stop, bot akan menampilkan:
 
 - Windows 10/11
 - Minecraft 1.20+
-- Python 3.13 (tapi .exe tidak perlu Python!)
+- Python 3.13 (but .exe doesn't need Python!)
 
 ---
 
