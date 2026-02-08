@@ -1,5 +1,3 @@
-# Calibration Notes
-
 This page explains why **manual calibration** is required in SPC-Autofish   
 and how it fits into the overall system design.
 
