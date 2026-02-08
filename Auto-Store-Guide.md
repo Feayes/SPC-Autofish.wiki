@@ -1,6 +1,6 @@
 # 📦 Auto-Store Guide — SPC-Autofish
 
-EN | [ID](Auto-Store-Guide)
+EN | [ID](Auto-Store-Guide-ID)
 
 ---
 
