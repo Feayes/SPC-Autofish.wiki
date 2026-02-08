@@ -6,6 +6,20 @@ It focuses on design decisions and overall system flow.
 
 ---
 
+## Background
+
+This project started as a personal automation experiment   
+in a multiplayer Minecraft environment that uses an   
+input-based fishing minigame (L / R prompts).
+
+The goal was to enable stable AFK fishing while exploring    
+computer vision detection and input automation techniques.
+
+The project name reflects its original testing context   
+and does not imply server-specific behavior.
+
+---
+
 ## Project Goals
 
 SPC-Autofish was designed with the following goals in mind:
