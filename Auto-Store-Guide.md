@@ -93,8 +93,8 @@ You must select:
 <img width="344" height="329" alt="SlotInv" src="https://github.com/user-attachments/assets/2bcc6cf8-d0b6-45a5-bcad-79b19498d817" />
 
 In the image above:
-- **Example item:** Scaffolding
-- **Target slot:** Scaffolding on the far left of the top inventory row
+- **Example item:** Lime Wool
+- **Target slot:** Lime Wool on the far left of the top inventory row
 
 📌 **This slot is used as the starting reference point.**
 
