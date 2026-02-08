@@ -63,7 +63,7 @@ This decision was made to:
 - Avoid ambiguous click order when multiple letters appear
 - Keep behavior consistent across different minigame layouts
 
-The bot does not attempt to optimize for speed by skipping order;   
+The bot does not attempt to optimize for speed by skipping order,   
 correctness is always prioritized over reaction time.
 
 ---
