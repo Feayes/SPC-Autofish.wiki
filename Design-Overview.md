@@ -1,7 +1,7 @@
-This page provides a high-level overview of how **SPC-Autofish** is designed
+This page provides a high-level overview of how **SPC-Autofish** is designed   
 and how its main components work together.
 
-This is **not a usage guide** and does not cover configuration details.
+This is **not a usage guide** and does not cover configuration details.   
 It focuses on design decisions and overall system flow.
 
 ---
@@ -29,7 +29,7 @@ At a high level, the bot operates in a continuous loop:
 5. Detect when the minigame ends and reset internal state
 6. Trigger auxiliary systems such as auto re-cast or auto-store when needed
 
-This loop is designed to be lightweight and predictable, prioritizing stability
+This loop is designed to be lightweight and predictable, prioritizing stability   
 over aggressive optimization.
 
 ---
@@ -71,7 +71,7 @@ Several principles guided the implementation:
 - **Readable logic over clever tricks**
 - **Fail-safe behavior when uncertain**
 
-The goal is not to maximize speed, but to achieve reliable and repeatable results
+The goal is not to maximize speed, but to achieve reliable and repeatable results   
 across different environments and long runtimes.
 
 ---
