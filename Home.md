@@ -15,7 +15,7 @@ the **[README.md](https://github.com/Feayes/SPC-Autofish/blob/main/README.md)** 
 
 ## Pages
 
-- [[How To Use]]
+- [[How To Use-EN]]
 - [[Design Overview]]
 - [[Detection & Clicking Logic]]
 - [[Auto-Store System]]
