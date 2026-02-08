@@ -1,6 +1,6 @@
 # 🎣 AutoFish v1.1.0 - Panduan Penggunaan
 
-## 🎮 Recommended Mod (Best Experience)
+## 🎮 Recommended Mod (Optional but Strongly Recommended)
 
 ### 📦 Recast Mod
 **Link:** [Recast Mod - Modrinth](https://modrinth.com/mod/recast)
@@ -51,7 +51,7 @@ VERBOSE = True              # Tampilkan log detail
 AUTO_STORE = True           # Auto simpan inventory ke /pv
 STORE_INTERVAL = 100        # Simpan setiap 100 minigame
 PV_NUMBER = 1               # Nomor PlayerVault
-INVENTORY_START_SLOT        # Koordinat slot pertama inventory
+INVENTORY_START_SLOT =      # (X, Y) slot pertama inventory
 SLOT_SPACING = 36           # Jarak antar slot
 TOTAL_SLOTS = 9             # Total slot yang akan di-shift+click
 ```
@@ -63,11 +63,12 @@ TOTAL_SLOTS = 9             # Total slot yang akan di-shift+click
 3. Shift+Click otomatis pada 9 slot inventory
 4. Tutup GUI dan lanjut fishing
 
-### 💡 Setup Koordinat Slot Inventory
+### 💡 Setup Koordinat Slot Inventory (Recommended)
 
-1. Hover mouse ke slot pertama inventory → catat posisi
-2. Update `INVENTORY_START_SLOT` di `config.py`
-3. Atau gunakan **`Mouse-Position.exe`** untuk bantuan mendapatkan koordinat mouse
+1. Jalankan **Mouse-Position.exe**
+2. Hover ke slot pertama inventory
+3. Press **SPACE** untuk capture
+4. Copy koordinat ke `INVENTORY_START_SLOT`
 
 ---
 
@@ -157,9 +158,6 @@ Slot 2/9 (850, 624)
 | `AutoFish-v1.1.0.exe` | Program utama |
 | `Mouse-Position.exe` | Tool untuk mendapatkan koordinat mouse real-time |
 | `config.py` | Settings (EDIT INI!) |
-| `How-To-Use.txt` | Panduan singkat |
-| `README.md` | Dokumentasi lengkap |
-| `CHANGELOG.md` | Riwayat update |
 
 ---
 
@@ -203,14 +201,6 @@ Setelah stop, bot akan menampilkan:
 - Windows 10/11
 - Minecraft 1.20+
 - Python 3.13 (tapi .exe tidak perlu Python!)
-
----
-
-## ⚠️ Important
-
-- Bot ini untuk **PERSONAL USE** only
-- Gunakan dengan bijak
-- Beberapa server mungkin tidak mengizinkan automation
 
 ---
 
