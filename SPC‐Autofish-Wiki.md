@@ -1,5 +1,3 @@
-# SPC-Autofish Wiki
-
 Welcome to the **SPC-Autofish Wiki**.
 
 This wiki contains **optional technical notes and internal explanations**
