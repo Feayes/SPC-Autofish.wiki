@@ -1,5 +1,3 @@
-# Detection & Clicking Logic
-
 This page explains how **SPC-Autofish** detects fishing minigame letters
 and decides when and how to perform mouse clicks.
 
