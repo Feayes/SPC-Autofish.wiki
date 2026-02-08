@@ -19,4 +19,4 @@ the **[README.md](https://github.com/Feayes/SPC-Autofish/blob/main/README.md)** 
 - [[Detection & Clicking Logic]]
 - [[Auto-Store System]]
 - [[Calibration Notes]]
-
+- [[Design Evolution]]
