@@ -1,6 +1,7 @@
 # 🎣 AutoFish v1.1.0 - Panduan Penggunaan
 
-🇬🇧 [English Version](How-To-Use-EN)
+[EN](How-To-Use) | ID
+
 
 ---
 
