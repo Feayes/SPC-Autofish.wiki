@@ -1,7 +1,5 @@
 # 📦 Auto-Store Guide — SPC-Autofish
-
   
-🇬🇧 English   
 🇮🇩 [Bahasa Indonesia](Auto-Store-Guide-ID)
 
 ---
