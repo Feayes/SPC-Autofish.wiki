@@ -1,6 +1,7 @@
 # 📦 Auto-Store Guide — SPC-Autofish
 
 EN | [ID](How-To-Use-ID)
+
 ---
 
 This guide explains how to configure and use the **Auto-Store** feature in **SPC-Autofish v1.1.0**.  
