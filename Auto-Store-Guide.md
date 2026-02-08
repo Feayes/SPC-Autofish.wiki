@@ -90,6 +90,8 @@ You must select:
 
 **The FIRST slot on the TOP ROW of the Player inventory (LEFTMOST).**
 
+<img width="344" height="329" alt="SlotInv" src="https://github.com/user-attachments/assets/2bcc6cf8-d0b6-45a5-bcad-79b19498d817" />
+
 In the image above:
 - **Example item:** Scaffolding
 - **Target slot:** Scaffolding on the far left of the top inventory row
