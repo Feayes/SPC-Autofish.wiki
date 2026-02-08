@@ -1,5 +1,3 @@
-# Design Overview
-
 This page provides a high-level overview of how **SPC-Autofish** is designed
 and how its main components work together.
 
