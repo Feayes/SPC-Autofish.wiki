@@ -1,3 +1,11 @@
+# 📦 Auto-Store Guide — SPC-Autofish
+
+  
+🇬🇧 English   
+🇮🇩 [Bahasa Indonesia](Auto-Store-Guide-ID)
+
+---
+
 This guide explains how to configure and use the **Auto-Store** feature in **SPC-Autofish v1.1.0**.  
 
 Auto-Store is designed for **long AFK fishing sessions**.    
