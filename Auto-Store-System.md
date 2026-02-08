@@ -1,8 +1,8 @@
 This page describes the design and behavior of the **Auto-Store System**
 in SPC-Autofish.
 
-The auto-store feature is responsible for periodically moving
-fishing results into a PlayerVault to prevent inventory overflow
+The auto-store feature is responsible for periodically moving  
+fishing results into a PlayerVault to prevent inventory overflow  
 during long AFK sessions.
 
 This page focuses on **design intent and system flow**, not usage instructions.
@@ -105,6 +105,6 @@ The Auto-Store System is designed to be:
 - Reliable rather than clever
 - Safe to run over long AFK sessions
 
-By keeping inventory management simple and explicit,
-SPC-Autofish avoids many edge cases that would otherwise
+By keeping inventory management simple and explicit,   
+SPC-Autofish avoids many edge cases that would otherwise   
 reduce stability.
