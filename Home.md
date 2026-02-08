@@ -2,7 +2,7 @@
 
 Welcome to the **SPC-Autofish Wiki**.
 
-This wiki contains **optional technical notes and internal explanations**
+This wiki contains **optional technical notes and internal explanations**    
 about how the project works under the hood.
 
 It is intended for:
@@ -10,7 +10,7 @@ It is intended for:
 - technical deep dives
 - design and implementation notes
 
-If you are an end user who just wants to use the bot,
+If you are an end user who just wants to use the bot,   
 the **[README.md](https://github.com/Feayes/SPC-Autofish/blob/main/README.md)** in the main repository is sufficient.
 
 ## Pages
