@@ -1,30 +1,32 @@
-# 📦 Panduan Auto-Store — SPC-Autofish
+# 📦 Panduan Auto-Store — SPC-Autofish v1.1.0
 
 [EN](Auto-Store-Guide) | ID
 
-
 ---
 
-Panduan ini menjelaskan cara mengkonfigurasi dan menggunakan fitur **Auto-Store** di **SPC-Autofish v1.1.0**.
+Panduan ini menjelaskan cara konfigurasi dan penggunaan fitur **Auto-Store** di **SPC-Autofish v1.1.0**.  
 
-Auto-Store dirancang untuk **sesi AFK fishing yang lama**.     
-Fitur ini secara otomatis menyimpan item dari inventory Anda ke PlayerVault (`/pv`)    
+Auto-Store dirancang untuk **sesi fishing AFK yang panjang**.    
+Fitur ini otomatis menyimpan item dari inventory ke PlayerVault (`/pv`)    
 untuk mencegah inventory penuh.
 
 ---
 
-## 🔍 Apa itu Auto-Store?
+## 🔍 Apa Itu Auto-Store?
 
-Selama sesi fishing yang lama, inventory pemain bisa menjadi penuh.     
-Ketika ini terjadi:
+Saat sesi fishing yang panjang, inventory pemain bisa penuh.    
+Ketika hal ini terjadi:
 
-- Item mungkin hilang
-- Automasi fishing mungkin berhenti
+- Item bisa hilang
+- Otomasi fishing bisa berhenti
 - Efisiensi AFK menurun
 
-Fitur **Auto-Store** menyelesaikan masalah ini dengan:
+Fitur **Auto-Store** mengatasi ini dengan:
 - Membuka PlayerVault secara otomatis
-- Memindahkan item dari slot inventory
+- Memindahkan item dari **3 baris** slot inventory ⭐ BARU
+- Menggunakan **pola zig-zag** untuk transfer lebih cepat ⭐ BARU
+- Mendukung **single atau multiple PlayerVaults** ⭐ BARU
+- Mendeteksi inventory penuh secara otomatis ⭐ BARU
 - Melanjutkan fishing tanpa interaksi user
 
 ---
@@ -33,8 +35,8 @@ Fitur **Auto-Store** menyelesaikan masalah ini dengan:
 
 Sebelum mengaktifkan Auto-Store, pastikan:
 
-- Server Anda mendukung **PlayerVault** (`/pv`)
-- Anda memiliki permission untuk menggunakan `/pv`
+- Server kamu mendukung **PlayerVault** (`/pv`)
+- Kamu punya izin untuk menggunakan `/pv`
 - Resolusi layar & UI scale stabil
 - Layout inventory tidak berubah saat bot berjalan
 
@@ -42,68 +44,136 @@ Sebelum mengaktifkan Auto-Store, pastikan:
 
 ## ⚙️ Mengaktifkan Auto-Store
 
+### Konfigurasi Dasar
+
 Buka `config.py` dan atur nilai berikut:
 
 ```python
 AUTO_STORE = True
-STORE_INTERVAL = 100
-PV_NUMBER = 1
+STORE_INTERVAL = 50
 ```
 
-### Penjelasan
+### Mode Single PlayerVault
 
-| Pengaturan | Deskripsi |
-|---------|-------------|
+```python
+PV_MODE = "single"
+PV_NUMBER = 6
+```
+
+### Mode Multiple PlayerVaults ⭐ BARU
+
+```python
+PV_MODE = "multiple"
+PV_LIST = [6, 7, 8, 9, 10]
+PV_SWITCH_AFTER = 5
+```
+
+### Deteksi Inventory Penuh ⭐ BARU
+
+```python
+AUTO_STORE_NO_MINIGAME = True
+NO_MINIGAME_THRESHOLD = 3
+```
+
+### Referensi Konfigurasi
+
+| Setting | Deskripsi |
+|---------|-----------|
 | `AUTO_STORE` | Mengaktifkan atau menonaktifkan fitur Auto-Store |
-| `STORE_INTERVAL` | Jumlah minigame yang diselesaikan sebelum Auto-Store aktif |
-| `PV_NUMBER` | Nomor PlayerVault yang digunakan untuk menyimpan item (biasanya 1–5) |
+| `STORE_INTERVAL` | Jumlah minigames selesai sebelum Auto-Store dipicu |
+| `PV_MODE` | `"single"` untuk 1 PV, `"multiple"` untuk rotasi PV ⭐ BARU |
+| `PV_NUMBER` | Nomor PlayerVault untuk mode single (1-10) |
+| `PV_LIST` | Daftar PV untuk dirotasi (misal `[6, 7, 8, 9, 10]`) ⭐ BARU |
+| `PV_SWITCH_AFTER` | Ganti ke PV berikutnya setelah X store ⭐ BARU |
+| `AUTO_STORE_NO_MINIGAME` | Aktifkan deteksi inventory penuh ⭐ BARU |
+| `NO_MINIGAME_THRESHOLD` | Auto-store setelah X recast tanpa minigame ⭐ BARU |
 
 ---
 
 ## 🔄 Cara Kerja Auto-Store
 
-Auto-Store **tidak berbasis waktu**.     
-Fitur ini aktif setelah jumlah minigame tertentu diselesaikan.
+Auto-Store **bukan berbasis waktu**.     
+Fitur ini dipicu setelah sejumlah minigames selesai **ATAU** saat inventory terdeteksi penuh.
 
-Ketika aktif, bot akan:
+### Pemicu Normal (Interval Minigame)
 
-1. Menunggu minigame saat ini selesai sepenuhnya
+Saat dipicu, bot akan:
+
+1. Menunggu minigame saat ini selesai penuh
 2. Pause sebentar untuk mencegah input ganda
-3. Mengetik `/pv {PV_NUMBER}`
-4. Membuka inventory PlayerVault
-5. Shift+click slot inventory dari kiri ke kanan
-6. Menutup inventory
-7. Melanjutkan fishing
+3. Ketik `/pv {nomor}` (berdasarkan PV saat ini)
+4. Buka inventory PlayerVault
+5. Shift+click **3 baris** slot inventory menggunakan **pola zig-zag** ⭐ BARU
+6. Tutup inventory
+7. Lanjutkan fishing
+
+### Pola Zig-Zag ⭐ BARU
+
+Bot mentransfer item dalam pola yang dioptimalkan:
+- **Baris 1:** Kiri → Kanan (slot 1-9)
+- **Baris 2:** Kanan → Kiri (slot 9-1) ← Zig-zag!
+- **Baris 3:** Kiri → Kanan (slot 1-9)
+
+Ini mengurangi jarak perjalanan mouse dan waktu transfer ~40%.
+
+### Mode Multiple PV ⭐ BARU
+
+Saat menggunakan multiple PlayerVaults:
+- Bot merotasi antar PV di `PV_LIST`
+- Setelah `PV_SWITCH_AFTER` store, ganti ke PV berikutnya
+- Auto-loop kembali ke PV pertama saat mencapai akhir list
+
+**Contoh:**
+```python
+PV_LIST = [6, 7, 8, 9, 10]
+PV_SWITCH_AFTER = 5
+```
+- Store 1-5 → `/pv 6`
+- Store 6-10 → `/pv 7`
+- Store 11-15 → `/pv 8`
+- Store 16-20 → `/pv 9`
+- Store 21-25 → `/pv 10`
+- Store 26+ → `/pv 6` (loop)
+
+### Deteksi Inventory Penuh ⭐ BARU
+
+Saat diaktifkan, bot memonitor percobaan recast:
+- Jika "⏰ Tidak ada minigame selama 20s - Auto re-cast!" muncul `NO_MINIGAME_THRESHOLD` kali
+- Bot menganggap inventory penuh
+- Memicu auto-store segera
+- Mencegah loop recast tanpa henti
 
 ---
 
-## 🖱️ Posisi Mouse Inventory (PENTING)
+## 🖱️ Posisi Mouse Inventory (DIPERBARUI)
 
 Auto-Store menggunakan **posisi mouse**, bukan deteksi item.
 
-⚠️ **Auto-Store hanya mendukung SATU BARIS slot inventory.**
+✅ **Auto-Store sekarang mendukung TIGA BARIS slot inventory.** ⭐ BARU
 
-Secara spesifik:
-- **Baris atas** dari inventory Pemain
+Spesifiknya:
+- **Baris 1-3** dari inventory Pemain
 - **BUKAN** slot armor
 - **BUKAN** slot crafting
-- **BUKAN** hotbar (baris bawah)
+- **BUKAN** hotbar (baris paling bawah)
 
 ---
 
 ## 🎯 Slot Mana yang Harus Digunakan?
 
-Anda harus memilih:
+Kamu harus pilih:
 
-**Slot PERTAMA pada BARIS ATAS inventory Pemain (PALING KIRI).**
+**Slot PERTAMA di BARIS PALING ATAS inventory Pemain (PALING KIRI).**
 
 <img width="344" height="329" alt="SlotInv" src="https://github.com/user-attachments/assets/2bcc6cf8-d0b6-45a5-bcad-79b19498d817" />
 
 Pada gambar di atas:
-- **Contoh item:** Scaffolding
-- **Target slot:** Scaffolding di paling kiri baris atas inventory
+- **Contoh item:** Lime Wool
+- **Target slot:** Lime Wool di paling kiri baris paling atas inventory
 
 📌 **Slot ini digunakan sebagai titik referensi awal.**
+
+⭐ **BARU:** Bot akan otomatis memproses 3 baris di bawah titik awal ini.
 
 ---
 
@@ -113,14 +183,14 @@ Metode termudah dan teraman adalah menggunakan utilitas bawaan:
 
 ### `Mouse-Position.exe`
 
-#### Langkah demi Langkah
+#### Langkah-Langkah
 
 1. Jalankan `Mouse-Position.exe`
 2. Buka inventory Minecraft (**E**)
-3. Hover mouse Anda di:
-   - Baris atas
+3. Hover mouse kamu di:
+   - Baris paling atas (baris inventory pertama, BUKAN hotbar)
    - Slot pertama dari kiri
-4. Pastikan cursor **berada di tengah** slot
+4. Pastikan cursor **di tengah** slot
 5. Tekan **SPACE** di `Mouse-Position.exe`
 6. Copy koordinat **(X, Y)** yang ditampilkan
 
@@ -129,9 +199,11 @@ Metode termudah dan teraman adalah menggunakan utilitas bawaan:
 INVENTORY_START_SLOT = (814, 624)
 ```
 
+⭐ **BARU:** Kamu hanya perlu kalibrasi **slot pertama**. Bot otomatis menghitung 26 slot sisanya (3 baris × 9 slot).
+
 ---
 
-## ➡️ Logika Slot Kiri-ke-Kanan
+## ➡️ Logika Transfer Slot ⭐ DIPERBARUI
 
 Setelah slot awal ditentukan:
 
@@ -140,16 +212,25 @@ SLOT_SPACING = 36
 TOTAL_SLOTS = 9
 ```
 
-Bot akan otomatis mengklik:
+Bot akan otomatis klik **3 baris dengan pola zig-zag**:
 
-- **Slot 1** → `(X, Y)`
-- **Slot 2** → `(X + SLOT_SPACING, Y)`
-- **Slot 3** → `(X + 2×SLOT_SPACING, Y)`
-- ...
+**Baris 1 (Kiri → Kanan):**
+- Slot 1 → `(X, Y)`
+- Slot 2 → `(X + 36, Y)`
+- Slot 3 → `(X + 72, Y)`
+- ... Slot 9 → `(X + 288, Y)`
 
-Inilah mengapa:
-- Slot awal harus **paling kiri**
-- Jarak slot harus **akurat**
+**Baris 2 (Kanan → Kiri - Zig-zag!):**
+- Slot 9 → `(X + 288, Y + 36)`
+- Slot 8 → `(X + 252, Y + 36)`
+- ... Slot 1 → `(X, Y + 36)`
+
+**Baris 3 (Kiri → Kanan):**
+- Slot 1 → `(X, Y + 72)`
+- Slot 2 → `(X + 36, Y + 72)`
+- ... Slot 9 → `(X + 288, Y + 72)`
+
+Total: **27 slot ditransfer** (3 baris × 9 slot)
 
 ---
 
@@ -160,54 +241,120 @@ Ini normal dan biasanya disebabkan oleh:
 - Resolusi layar berbeda
 - UI scale Minecraft berbeda
 - Window di-resize atau dipindah
-- Cursor tidak berada di tengah slot
+- Cursor tidak di tengah slot
 
-### Solusi
+### Perbaikan
 
 1. Stop bot
 2. Jalankan ulang `Mouse-Position.exe`
 3. Capture posisi slot lagi
 4. Test dengan:
    ```python
-   TOTAL_SLOTS = 1
+   STORE_INTERVAL = 1  # Mode test
    ```
-5. Jika benar, naikkan kembali ke `9`
+5. Perhatikan bot melakukan 1 operasi store
+6. Jika benar, naikkan kembali ke `50` atau `100`
 
 ---
 
 ## 🛑 Catatan Penting
 
-- Auto-Store hanya mendukung **SATU BARIS**
+- Auto-Store mendukung **3 BARIS** (27 slot total) ⭐ BARU
 - Jangan gunakan slot hotbar
 - Jangan ubah resolusi saat bot berjalan
 - Kalibrasi ulang jika ganti monitor atau UI scale
+- Mode multiple PV membutuhkan akses ke semua PV di list ⭐ BARU
+
+---
+
+## 💡 Contoh Penggunaan
+
+### AFK Pendek (1-2 jam)
+```python
+PV_MODE = "single"
+PV_NUMBER = 6
+STORE_INTERVAL = 50
+```
+
+### AFK Menengah (2-6 jam)
+```python
+PV_MODE = "multiple"
+PV_LIST = [6, 7, 8, 9, 10]
+PV_SWITCH_AFTER = 5
+STORE_INTERVAL = 50
+```
+
+### AFK Panjang (Overnight)
+```python
+PV_MODE = "multiple"
+PV_LIST = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+PV_SWITCH_AFTER = 10
+STORE_INTERVAL = 100
+```
 
 ---
 
 ## 🧠 Ringkasan Cepat
 
 | Item | Deskripsi |
-|------|-------------|
+|------|-----------|
 | **Target slot** | Baris atas, slot paling kiri inventory Pemain |
-| **Arah** | Kiri → Kanan |
+| **Arah** | Pola zig-zag (Baris 1: K→K, Baris 2: K→K, Baris 3: K→K) ⭐ BARU |
+| **Baris didukung** | 3 baris (27 slot total) ⭐ BARU |
 | **Tool** | `Mouse-Position.exe` |
-| **Dukungan slot** | 1 baris saja |
-| **Jika tidak sejajar** | Kalibrasi ulang |
+| **Mode PV** | Single atau Multiple ⭐ BARU |
+| **Jika tidak sejajar** | Kalibrasi ulang dengan mode test |
 
 ---
 
-## 📌 Best Practice
+## 📌 Best Practices
 
-✅ Mulai dengan `TOTAL_SLOTS = 1`  
-✅ Naikkan secara bertahap setelah memastikan akurat  
+✅ Mulai dengan `STORE_INTERVAL = 1` untuk testing  
+✅ Verifikasi semua 3 baris diklik dengan benar  
+✅ Pastikan akses ke semua PV di `PV_LIST` (untuk mode multiple)  
 ✅ Hindari overlay atau mod HUD  
 ✅ Jaga UI scale tetap konsisten  
-✅ Jangan resize window Minecraft
+✅ Jangan resize window Minecraft  
+✅ Gunakan deteksi inventory penuh untuk keamanan ekstra ⭐ BARU
+
+---
+
+## 🔧 Troubleshooting
+
+### Bot klik slot yang salah
+**Fix:** Kalibrasi ulang `INVENTORY_START_SLOT` dan verifikasi `SLOT_SPACING = 36`
+
+### Hanya 1 baris yang ditransfer
+**Fix:** Ini bug. Bot seharusnya transfer 3 baris otomatis. Cek versi bot adalah v1.1.0.
+
+### PV tidak ganti
+**Fix:** 
+- Verifikasi `PV_MODE = "multiple"`
+- Cek nilai `PV_SWITCH_AFTER`
+- Pastikan akses ke semua PV di list
+
+### Inventory penuh tidak terdeteksi
+**Fix:**
+- Aktifkan `AUTO_STORE_NO_MINIGAME = True`
+- Turunkan `NO_MINIGAME_THRESHOLD` ke 2
 
 ---
 
 ## ⚠️ Disclaimer
 
-- Perilaku Auto-Store bergantung pada layout layar
+- Perilaku Auto-Store tergantung layout layar
 - Kalibrasi diperlukan sekali per setup
-- Gunakan automasi dengan bijak dan ikuti aturan server
+- Gunakan otomasi dengan bertanggung jawab dan ikuti aturan server
+- Mode multiple PV membutuhkan izin server
+
+---
+
+## 📚 Panduan Terkait
+
+- **[Multiple PV Guide](Multiple-PV-Guide-ID)** - Tutorial Multiple PlayerVaults detail ⭐ BARU
+- **[How To Use](How-To-Use-ID)** - Panduan penggunaan bot umum
+- **[Calibration Notes](Calibration-Notes)** - Tips kalibrasi advanced
+
+---
+
+**Diperbarui untuk v1.1.0 | Februari 2026**
