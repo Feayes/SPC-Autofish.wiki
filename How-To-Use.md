@@ -290,9 +290,9 @@ Example output:
 
 ## 📚 Additional Guides
 
-- **[[Auto Store Guide](https://claude.ai/chat/Auto-Store-Guide)](Auto-Store-Guide)** - Detailed auto-store setup
-- **[[Multiple PV Guide](https://claude.ai/chat/Multiple-PV-Guide)](Multiple-PV-Guide)** ⭐ NEW - Multiple PlayerVaults tutorial
-- **[[Calibration Notes](https://claude.ai/chat/Calibration-Notes)](Calibration-Notes)** - Advanced calibration tips
+- **[Auto Store Guide](Auto-Store-Guide)** - Detailed auto-store setup
+- **[Multiple PV Guide](Multiple-PV-Guide)** ⭐ NEW - Multiple PlayerVaults tutorial
+- **[Calibration Notes](Calibration-Notes)** - Advanced calibration tips
 
 ---
 
