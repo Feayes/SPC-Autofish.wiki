@@ -280,14 +280,6 @@ Example output:
 
 ---
 
-## 🎮 Tested On
-
-- Windows 10/11
-- Minecraft 1.20+
-- Python 3.13 (but .exe doesn't need Python!)
-
----
-
 ## 📚 Additional Guides
 
 - **[Auto Store Guide](Auto-Store-Guide)** - Detailed auto-store setup
